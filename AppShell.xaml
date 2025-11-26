@@ -1,0 +1,19 @@
+<Shell
+    x:Class="despensaf.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:despensaf.Views">
+
+    <!-- Página principal → Lista de productos -->
+    <ShellContent
+        Title="Lista"
+        ContentTemplate="{DataTemplate views:ProductosListaView}"
+        Route="ProductosListaView" />
+
+    <!-- Página para agregar nuevos productos -->
+    <ShellContent
+        Title="Agregar"
+        ContentTemplate="{DataTemplate views:ProductosView}"
+        Route="ProductosView" />
+
+</Shell>

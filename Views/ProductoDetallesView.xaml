@@ -1,0 +1,53 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="despensaf.Views.ProductoDetallesView"
+    BackgroundColor="#80000000"   
+    Padding="30">
+
+    <Frame BackgroundColor="White"
+           CornerRadius="20"
+           Padding="20"
+           VerticalOptions="Center"
+           HorizontalOptions="Center"
+           HasShadow="True"
+           WidthRequest="320">
+
+        <StackLayout Spacing="12">
+
+            <Label Text="Detalles del Producto"
+                   FontSize="20"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"/>
+
+            <BoxView HeightRequest="1" Color="#E5E7EB"/>
+
+            <Label Text="Nombre:" FontAttributes="Bold" TextColor="#374151"/>
+            <Label Text="{Binding Nombre}" FontSize="16"/>
+
+            <Label Text="Categoría:" FontAttributes="Bold" TextColor="#374151"/>
+            <Label Text="{Binding Categoria}" FontSize="16"/>
+
+            <Label Text="Fecha de Caducidad:" FontAttributes="Bold" TextColor="#374151"/>
+            <Label Text="{Binding FechaCaducidad, StringFormat='{0:dd/MM/yyyy}'}" FontSize="16"/>
+
+            <Label Text="Estado:" FontAttributes="Bold" TextColor="#374151"/>
+            <Label Text="{Binding EstadoTexto}"
+                   FontSize="16"
+                   TextColor="{Binding EstadoColor}"
+                   FontAttributes="Bold"/>
+
+            <Button Text="Cerrar"
+        BackgroundColor="#3B82F6"
+        TextColor="White"
+        CornerRadius="15"
+        Clicked="Cerrar_Clicked"
+        Margin="0,15,0,0"/>
+
+
+        </StackLayout>
+
+    </Frame>
+
+</ContentPage>

@@ -1,0 +1,124 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:despensaf.ViewModel"
+    x:Class="despensaf.Views.ProductosListaView"
+    BackgroundColor="#F3F4F6"
+    x:Name="Page">
+
+    <ContentPage.BindingContext>
+        <vm:ProductosViewModel/>
+    </ContentPage.BindingContext>
+
+    <CollectionView ItemsSource="{Binding Productos}"
+                    Margin="15"
+                    SelectionMode="None">
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+
+                <Frame Padding="15"
+                       Margin="0,10"
+                       CornerRadius="18"
+                       BackgroundColor="White"
+                       BorderColor="#E0E0E0"
+                       HasShadow="True">
+
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                          ColumnDefinitions="*,Auto">
+
+                        <!-- Nombre -->
+                        <Label Text="{Binding Nombre}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"
+                               Grid.ColumnSpan="2"/>
+
+                        <!-- Indicador de color -->
+                        <BoxView WidthRequest="16"
+                                 HeightRequest="16"
+                                 CornerRadius="8"
+                                 Color="{Binding EstadoColor}"
+                                 VerticalOptions="Start"
+                                 HorizontalOptions="End"
+                                 Grid.Row="0"
+                                 Grid.Column="1"/>
+
+                        <!-- Categoría -->
+                        <Label Text="{Binding Categoria}"
+                               Grid.Row="1"
+                               TextColor="#6B7280"
+                               FontSize="14"
+                               Margin="0,3,0,0"/>
+
+                        <!-- Fecha -->
+                        <Label Text="{Binding FechaCaducidad, StringFormat='Vence: {0:dd/MM/yyyy}'}"
+                               Grid.Row="2"
+                               FontSize="14"
+                               TextColor="#374151"
+                               Margin="0,3,0,0"/>
+
+                        <!-- Estado texto -->
+                        <Label Text="{Binding EstadoTexto}"
+                               Grid.Row="3"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{Binding EstadoColor}"
+                               Margin="0,4,0,0"/>
+
+                        <!-- SLIDER DEL ESTADO -->
+                        <Slider Grid.Row="4"
+                                Minimum="0"
+                                Maximum="2"
+                                Value="{Binding EstadoSlider}"
+                                MinimumTrackColor="{Binding EstadoColor}"
+                                MaximumTrackColor="#D1D5DB"
+                                ThumbColor="{Binding EstadoColor}"
+                                IsEnabled="False"
+                                Margin="0,10,0,0"/>         
+
+                        <!-- Botones -->
+                        <HorizontalStackLayout Grid.Row="5"
+                                               Grid.ColumnSpan="2"
+                                               Spacing="12"
+                                               Margin="0,15,0,0">
+
+                            <!-- DETALLES -->
+                            <Button Text="Detalles"
+                                    Command="{Binding BindingContext.VerDetallesCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#3B82F6"
+                                    TextColor="White"
+                                    CornerRadius="15"
+                                    Padding="14,8"/>
+
+                            <!-- EDITAR -->
+                            <Button Text="Editar"
+                                    Command="{Binding BindingContext.EditarCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#F59E0B"
+                                    TextColor="White"
+                                    CornerRadius="15"
+                                    Padding="14,8"/>
+
+                            <!-- ELIMINAR -->
+                            <Button Text="Eliminar"
+                                    Command="{Binding BindingContext.EliminarCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#EF4444"
+                                    TextColor="White"
+                                    CornerRadius="15"
+                                    Padding="14,8"/>
+
+                        </HorizontalStackLayout>
+
+                    </Grid>
+
+                </Frame>
+
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+</ContentPage>

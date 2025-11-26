@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="despensaf.Views.ProductosView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:despensaf.ViewModel">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label Text="Registro de Productos"
+               FontSize="20"
+               HorizontalOptions="Center"/>
+
+        <Label Text="Nombre del Producto"
+               FontSize="12"
+               HorizontalOptions="Start"/>
+        <Entry Placeholder="Nombre del producto"
+               Text="{Binding Nombre}" />
+
+        <Label Text="Fecha de Vencimiento"
+               FontSize="12"
+               HorizontalOptions="Start"/>
+        <DatePicker Date="{Binding FechaCaducidad}" />
+
+        <Label Text="Categoría"
+               FontSize="13"
+               HorizontalOptions="Start"/>
+        <Picker Title="Seleccione categoría"
+        ItemsSource="{Binding Categorias}"
+        SelectedItem="{Binding Categoria}" />
+
+        <Button Text="Guardar"
+                Command="{Binding GuardarCommand}" />
+    </VerticalStackLayout>
+</ContentPage>
